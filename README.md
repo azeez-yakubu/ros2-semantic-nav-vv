@@ -1,6 +1,6 @@
 # AI Semantic Navigation + Automated V&V (ROS 2 Jazzy / C++)
 
-[![Automated ROS 2 V&V Regression Suite](https://github.com)](https://github.com)
+[![Automated ROS 2 V&V Regression Suite](https://github.com/azeez-yakubu/ros2-semantic-nav-vv/actions/workflows/main.yml/badge.svg)](https://github.com/azeez-yakubu/ros2-semantic-nav-vv/actions)
 
 Production-grade autonomous navigation stack combining real-time C++ AI perception, dynamic Nav2 safety inflation, multi-stage Docker reproducibility, and automated CI/CD Verification & Validation (V&V).
 
