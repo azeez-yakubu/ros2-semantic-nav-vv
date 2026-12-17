@@ -1,6 +1,29 @@
-# AI Semantic Navigation + Automated V&V (ROS 2 / C++)
+# AI Semantic Navigation + Automated V&V (ROS 2 Jazzy / C++)
 
-Production-grade autonomous navigation stack combining:
-- **AI Perception (`semantic_perception_cpp`)**: Real-time YOLOv8-nano C++ inference via ONNX Runtime publishing `/semantic_detections`.
-- **Navigation & Control (`semantic_nav_control`)**: Dynamic Nav2 Costmap2D layer & Behavior Tree adjustments based on object class (`person`, `hazard`, `obstacle`).
-- **Automated V&V (`semantic_nav_vv`)**: Multi-stage Docker environment + GitHub Actions CI running headless Gazebo regression tests (`launch_testing` & `gtest`).
+[![Automated ROS 2 V&V Regression Suite](https://github.com)](https://github.com)
+
+Production-grade autonomous navigation stack combining real-time C++ AI perception, dynamic Nav2 safety inflation, multi-stage Docker reproducibility, and automated CI/CD Verification & Validation (V&V).
+
+## System Architecture
+
+1. **AI Perception Layer (`semantic_perception_cpp`)**:
+   - Real-time C++ YOLOv8-nano inference node powered by **ONNX Runtime** (`onnxruntime_cxx_api`).
+   - Fuses RGB detections with 2D LiDAR / RGB-D depth telemetry to publish `/semantic_detections` (`SemanticDetections.msg`) with live `inference_latency_ms` metrics.
+2. **Navigation & Control Layer (`semantic_nav_control`)**:
+   - Custom C++ **Nav2 `Costmap2D` plugin (`SemanticCostmapLayer`)** dynamically adjusting safety inflation radii based on semantic class (`person`: `0.85 m`, `hazard`: `0.55 m`, `obstacle`: `0.35 m`).
+   - **`SemanticSafetySupervisor` node** enforcing proportional velocity scaling and immediate zero-velocity emergency stops when a human enters close proximity (`< 0.50 m`).
+3. **Automated V&V & CI/CD Layer (`semantic_nav_vv` + `.github/workflows/main.yml`)**:
+   - Multi-stage **Docker** environment (`x86_64` for local/CI parity & `aarch64` for NVIDIA Jetson Orin Nano).
+   - Automated **`gtest` & `launch_testing`** regression suite executed on every push via GitHub Actions to validate interface contracts, inference latency KPIs (`< 50 ms`), and human-proximity emergency stops.
+
+## Quick Start (ROS 2 Jazzy)
+
+```bash
+# Build all packages
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+source install/setup.bash
+
+# Run automated V&V regression suite
+colcon test --event-handlers console_direct+
+colcon test-result --verbose
+```
