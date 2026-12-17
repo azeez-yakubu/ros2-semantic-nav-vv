@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>semantic_nav_vv</name>
+  <version>0.1.0</version>
+  <description>Automated V&amp;V gtest and launch_testing suite for semantic navigation</description>
+  <maintainer email="azeezoladimeji.yakubu@gmail.com">azeez-yakubu</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>semantic_nav_interfaces</depend>
+  <depend>semantic_perception_cpp</depend>
+  <depend>semantic_nav_control</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
