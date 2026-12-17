@@ -1,0 +1,5 @@
+string class_name
+float32 confidence
+float32 distance_m
+float32 bearing_rad
+geometry_msgs/Point position_base_link
