@@ -26,4 +26,6 @@ if(BUILD_TESTING)
   add_launch_test(test/test_integration_launch.py)
 endif()
 
+install(DIRECTORY worlds launch DESTINATION share/${PROJECT_NAME})
+
 ament_package()
