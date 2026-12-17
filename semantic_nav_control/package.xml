@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>semantic_nav_control</name>
+  <version>0.1.0</version>
+  <description>Dynamic Nav2 Costmap2D plugin and semantic safety controller</description>
+  <maintainer email="azeezoladimeji.yakubu@gmail.com">azeez-yakubu</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>pluginlib</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>semantic_nav_interfaces</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <costmap_2d plugin="${prefix}/costmap_plugins.xml"/>
+  </export>
+</package>

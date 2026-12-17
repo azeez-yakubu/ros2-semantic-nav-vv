@@ -1,0 +1,5 @@
+<library path="semantic_costmap_layer">
+  <class type="semantic_nav_control::SemanticCostmapLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Dynamic semantic inflation layer adjusting clearance radii by detected object class</description>
+  </class>
+</library>
