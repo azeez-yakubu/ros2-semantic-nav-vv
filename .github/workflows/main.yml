@@ -1,0 +1,54 @@
+name: Automated ROS 2 V&V Regression Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  ros2-vv-verification:
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
+      options: --user root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ROS 2 Jazzy, Nav2, OpenCV & Testing Dependencies
+        run: |
+          apt-get update && apt-get install -y --no-install-recommends \
+            build-essential cmake curl libopencv-dev \
+            ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-navigation2 ros-jazzy-nav2-bringup \
+            ros-jazzy-nav2-costmap-2d ros-jazzy-nav2-core \
+            ros-jazzy-pluginlib ros-jazzy-tf2-ros \
+            ros-jazzy-ament-cmake-gtest ros-jazzy-launch-testing-ament-cmake
+
+      - name: Install ONNX Runtime C++ SDK
+        run: |
+          VER=1.19.2
+          curl -L "https://github.com{VER}/onnxruntime-linux-x64-${VER}.tgz" -o /tmp/ort.tgz
+          tar -xzf /tmp/ort.tgz -C /opt
+          mv /opt/onnxruntime-linux-x64-${VER} /opt/onnxruntime
+          rm -f /tmp/ort.tgz
+
+      - name: Build Full Workspace
+        run: |
+          mkdir -p /opt/ros2_ws/src
+          cp -r . /opt/ros2_ws/src/ros2-semantic-nav-vv
+          cd /opt/ros2_ws
+          source /opt/ros/jazzy/setup.bash
+          export LD_LIBRARY_PATH="/opt/onnxruntime/lib:${LD_LIBRARY_PATH}"
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+      - name: Run Automated V&V Regression Tests (gtest & launch_testing)
+        run: |
+          cd /opt/ros2_ws
+          source /opt/ros/jazzy/setup.bash
+          source /opt/ros2_ws/install/setup.bash
+          export LD_LIBRARY_PATH="/opt/onnxruntime/lib:${LD_LIBRARY_PATH}"
+          colcon test --event-handlers console_direct+
+          colcon test-result --verbose
