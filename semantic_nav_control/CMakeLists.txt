@@ -41,7 +41,7 @@ install(TARGETS semantic_safety_supervisor
   DESTINATION lib/${PROJECT_NAME}
 )
 
-install(DIRECTORY config behavior_trees
+install(DIRECTORY config behavior_trees rviz launch
   DESTINATION share/${PROJECT_NAME}
 )
 
