@@ -7,25 +7,22 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-
 def generate_launch_description():
     vv_share = get_package_share_directory('semantic_nav_vv')
     control_share = get_package_share_directory('semantic_nav_control')
-    ros_gz_sim_share = get_package_share_directory('ros_gz_sim')
+    gazebo_ros_share = get_package_share_directory('gazebo_ros')
 
     world_file = os.path.join(vv_share, 'worlds', 'apartment_world.sdf')
     rviz_config = os.path.join(control_share, 'rviz', 'semantic_nav.rviz')
 
-    headless = LaunchConfiguration('headless')
     use_rviz = LaunchConfiguration('use_rviz')
-
-    gz_args = ['-r ', world_file]
+    gui = LaunchConfiguration('gui')
 
     return LaunchDescription([
         DeclareLaunchArgument(
-            'headless',
-            default_value='false',
-            description='Run Gazebo headless (-s) for CI V&V tests'
+            'gui',
+            default_value='true',
+            description='Set to false for headless CI V&V tests'
         ),
         DeclareLaunchArgument(
             'use_rviz',
@@ -34,17 +31,12 @@ def generate_launch_description():
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                os.path.join(ros_gz_sim_share, 'launch', 'gz_sim.launch.py')
+                os.path.join(gazebo_ros_share, 'launch', 'gazebo.launch.py')
             ),
-            launch_arguments={'gz_args': gz_args}.items(),
-        ),
-        Node(
-            package='ros_gz_bridge',
-            executable='parameter_bridge',
-            arguments=[
-                '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
-            ],
-            output='screen',
+            launch_arguments={
+                'world': world_file,
+                'gui': gui,
+            }.items(),
         ),
         Node(
             package='semantic_perception_cpp',
