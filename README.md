@@ -27,3 +27,7 @@ source install/setup.bash
 colcon test --event-handlers console_direct+
 colcon test-result --verbose
 ```
+
+## Engineering Roadmap
+
+Track upcoming milestones and hardware deployment progress in [ROADMAP.md](ROADMAP.md).
