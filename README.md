@@ -6,6 +6,19 @@ Production-grade autonomous navigation stack combining real-time C++ AI percepti
 
 ## System Architecture
 
+```mermaid
+flowchart TD
+    RGB[RGB Camera] --> P[semantic_perception_cpp: C++17 ONNX Runtime]
+    LID[2D LiDAR / Depth] --> P
+    P -->|/semantic_detections| CM[SemanticCostmapLayer: Nav2 Plugin]
+    P -->|/semantic_detections| SS[SemanticSafetySupervisor: E-Stop < 0.50m]
+    CM -->|Person: 0.85m Buffer| Nav2[Nav2 Planner & Controller]
+    Nav2 -->|/cmd_vel_nav| SS
+    SS -->|/cmd_vel| BOT[Mobile Robot / Gazebo]
+    CI[GitHub Actions CI: gtest + launch_testing] -.->|Latency < 50ms| P
+```
+
+
 1. **AI Perception Layer (`semantic_perception_cpp`)**:
    - Real-time C++ YOLOv8-nano inference node powered by **ONNX Runtime** (`onnxruntime_cxx_api`).
    - Fuses RGB detections with 2D LiDAR / RGB-D depth telemetry to publish `/semantic_detections` (`SemanticDetections.msg`) with live `inference_latency_ms` metrics.
