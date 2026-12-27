@@ -10,6 +10,25 @@
 
 ## Milestone 2: Nav2 Behavior Tree Recovery & Headless Gazebo Edge-Case Suite (In Progress)
 - [ ] Custom Nav2 Behavior Tree XML (`semantic_navigate_w_replanning.xml`) for dynamic human-yield & replanning behaviors
+- [ ] CI artifact reporting for latency percentiles (P50 / P95 / P99) and minimum human clearance distance
+
+## Milestone 3: Real-Time YOLOv8-Nano ONNX Model & Sensor Calibration (Next)
+- [ ] Export quantized `yolov8n.onnx` (FP16/INT8) benchmarked under `< 30 ms` inference budget
+- [ ] Camera-to-LiDAR extrinsic calibration & depth-projection verification node
+
+## Milestone 4: Physical Edge Deployment on Hiwonder JetAuto (Jetson Orin Nano SUPER 8GB — Jan 2027)
+- [ ] Deploy `aarch64` Docker container onto NVIDIA Jetson Orin Nano SUPER 8GB
+- [ ] Live indoor `slam_toolbox` mapping & autonomous semantic navigation validation on physical AMR hardware
+- [ ] Automated headless Gazebo scenario runner testing dynamic crossing pedestrians & narrow corridor clearance
+- [ ] CI artifact reporting for latency percentiles (P50 / P95 / P99) and minimum human clearance distance
+
+## Milestone 3: Real-Time YOLOv8-Nano ONNX Model & Sensor Calibration (Next)
+- [ ] Export quantized `yolov8n.onnx` (FP16/INT8) benchmarked under `< 30 ms` inference budget
+- [ ] Camera-to-LiDAR extrinsic calibration & depth-projection verification node
+
+## Milestone 4: Physical Edge Deployment on Hiwonder JetAuto (Jetson Orin Nano SUPER 8GB — Jan 2027)
+- [ ] Deploy `aarch64` Docker container onto NVIDIA Jetson Orin Nano SUPER 8GB
+- [ ] Live indoor `slam_toolbox` mapping & autonomous semantic navigation validation on physical AMR hardware
 - [ ] Automated headless Gazebo scenario runner testing dynamic crossing pedestrians & narrow corridor clearance
 - [ ] CI artifact reporting for latency percentiles (P50 / P95 / P99) and minimum human clearance distance
 
